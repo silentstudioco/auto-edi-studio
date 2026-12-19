@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Privacy Policy | auto-edi-studio (Silent Software)</title>
+  <meta name="description" content="Privacy Policy for auto-edi-studio Web App and Browser Extensions: 100% local in-browser X12 and EDIFACT processing with zero server uploads.">
+  <link rel="canonical" href="https://auto-edi-studio.pages.dev/privacy/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="../assets/src/web/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="toolbar-group">
+        <a class="brand" href="../">auto-edi-studio</a>
+        <span class="privacy-pill">100% Local In-Browser - Zero Server Uploads</span>
+      </div>
+      <div class="topbar-controls">
+        <a class="btn-link btn-primary" href="../">Open EDI Inspector</a>
+      </div>
+    </header>
+
+    <main class="card policy-article">
+      <h1>Privacy Policy - auto-edi-studio</h1>
+      <p>Effective date: 2026-12-19 | Publisher: <strong>Silent Software</strong> (<a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a>)</p>
+
+      <h2>1. Zero EDI File Uploads &amp; Client-Side Processing</h2>
+      <p><strong>auto-edi-studio</strong> (both the web application at <code>https://auto-edi-studio.pages.dev</code> and the Microsoft Edge / Mozilla Firefox browser extensions) parses ANSI X12 and UN/EDIFACT files exclusively inside your own browser memory using a local Web Worker.</p>
+      <ul>
+        <li>Enforced HTTP and document <code>Content-Security-Policy: connect-src 'none'</code> blocks outbound network connections from the EDI workspace.</li>
+        <li>Your purchase orders, commercial invoices, SKUs, GTINs, GLNs, and unit prices are never transmitted to Silent Software or any third party.</li>
+      </ul>
+
+      <h2>2. Browser Extension Permissions</h2>
+      <ul>
+        <li>Both Chromium/Edge and Firefox Manifest V3 packages declare <code>"permissions": []</code> and zero <code>host_permissions</code>.</li>
+        <li>Firefox AMO metadata explicitly declares <code>data_collection_permissions: ["none"]</code>.</li>
+        <li>We do not use analytics scripts, advertising pixels, telemetry beacons, or tracking cookies.</li>
+      </ul>
+
+      <h2>3. Local Browser Storage</h2>
+      <p>If you activate an offline <code>SILENTP1...</code> PRO license key or save a custom Partner Column Mapping Preset, those settings are stored strictly in your browser's local storage on your workstation so they persist across reloads. License signatures are verified locally via standard WebCrypto ECDSA P-256 without phoning home.</p>
+
+      <h2>4. Optional PRO Checkout &amp; Receipt Key Exchange</h2>
+      <p>Optional one-time PRO purchases are processed by Payhip and Stripe under their respective payment privacy policies. When you exchange a Payhip receipt key on our standalone <code>/claim</code> page for an offline <code>SILENTP1...</code> key, only the receipt key string is checked against the Payhip License API to issue your cryptographic signature; no EDI business documents are ever involved.</p>
+
+      <h2>5. Contact</h2>
+      <p>For privacy, licensing, or company invoice questions, contact Silent Software at <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a> or visit our public documentation hub at <a href="https://github.com/silentstudioco/auto-edi-studio" target="_blank" rel="noopener noreferrer">https://github.com/silentstudioco/auto-edi-studio</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

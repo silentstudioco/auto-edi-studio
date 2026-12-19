@@ -1,0 +1,35 @@
+# auto-edi-studio (Silent Software)
+
+> 100% local in-browser ANSI X12 (850/810/997) and UN/EDIFACT (ORDERS/INVOIC, D.96A/D.01B/EANCOM) order & invoice inspector and multi-sheet Excel (.xlsx) / CSV / JSON converter. Enforces Content-Security-Policy connect-src none so confidential wholesale prices, GLNs, and SKUs never leave browser memory.
+
+## Live Endpoints
+- Primary Web App: https://auto-edi-studio.pages.dev/
+- Public Docs & Mirror: https://silentstudioco.github.io/auto-edi-studio/
+- Public Repository & Samples: https://github.com/silentstudioco/auto-edi-studio
+- Privacy Policy: https://auto-edi-studio.pages.dev/privacy/
+- Support & Billing Contact: silentstudiopress@gmail.com
+
+## Core Capabilities
+- ANSI X12 (4010 / 5010): 850 Purchase Order, 810 Invoice, 997 Functional Acknowledgment (AK1/AK2/AK5/AK9 diagnostics).
+- UN/EDIFACT (D.96A / D.01B / EANCOM): ORDERS and INVOIC with automatic UNA delimiter and comma-decimal detection.
+- Zero Silent Field Drops: Every normalized Line Items row preserves its 1-based Source Segment #, and unmapped qualifiers/segments are exported to a dedicated Raw & Unmapped Segments sheet.
+- Exact Monetary Precision: Scaled BigInt decimal arithmetic (zero IEEE-754 float rounding errors) + canonical OpenXML numeric cells + CSV/XLSX formula-injection neutralization.
+
+## Licensing Tiers (Zero-Account Offline ECDSA P-256 Keys)
+- Free Tier (EUR 0): Inspect and export 1 X12 or EDIFACT file per run to 5-sheet XLSX, CSV, or JSON.
+- Solo Batch PRO (EUR 39 one-time, 1 workstation seat): Batch merge up to 250 EDI files or .zip archives + Partner Column Mapping Presets (Amazon Vendor US, EU Retail EANCOM, SAP/NetSuite/Odoo/Rivile ERP Import, Custom JSON). Checkout: https://payhip.com/b/CkReG
+- Team / Agency Pack (EUR 99 one-time, up to 5 seats + Stripe VAT invoice): Shared team presets and multi-seat license. Checkout: https://payhip.com/b/X0zBh
+
+## Format Reference Pages
+- [X12 850 Purchase Order Viewer & Excel Exporter](https://auto-edi-studio.pages.dev/x12-850-viewer/): Inspect ANSI X12 850 purchase orders locally in your browser and export PO1 line items to Excel or CSV. Zero server uploads.
+- [X12 810 Invoice Viewer & XLSX Converter](https://auto-edi-studio.pages.dev/x12-810-viewer/): Parse ANSI X12 810 commercial invoices in-browser, cross-check IT1 lines against TDS totals, and export to Excel.
+- [X12 997 Functional Acknowledgment Viewer](https://auto-edi-studio.pages.dev/x12-997-ack-viewer/): Read ANSI X12 997 functional acknowledgments locally and inspect accepted or rejected group and transaction statuses.
+- [EDIFACT ORDERS to Excel Converter](https://auto-edi-studio.pages.dev/edifact-orders-to-excel/): Convert UN/EDIFACT ORDERS purchase orders to clean Excel workbooks or CSV locally in your browser with zero uploads.
+- [EDIFACT INVOIC Viewer & Excel Exporter](https://auto-edi-studio.pages.dev/edifact-invoic-viewer/): Inspect UN/EDIFACT INVOIC commercial invoices locally, verify MOA+77/79/125 totals, and export to XLSX or CSV.
+- [Private EDI to Excel Converter (X12 & EDIFACT)](https://auto-edi-studio.pages.dev/edi-to-excel-private/): Convert confidential ANSI X12 and UN/EDIFACT orders and invoices to Excel privately in your browser. Zero cloud uploads.
+- [X12 850 Purchase Order to CSV Converter](https://auto-edi-studio.pages.dev/x12-850-to-csv/): Extract ANSI X12 850 PO1 line items, SKUs, quantities, and prices into ERP-ready CSV or XLSX files locally.
+- [X12 997 AK5 & AK9 Rejection Status Inspector](https://auto-edi-studio.pages.dev/x12-997-ak5-error-codes/): Diagnose rejected X12 997 functional acknowledgments locally: check AK5/AK9 status codes and validation warnings instantly.
+- [EANCOM D.96A ORDERS Viewer & Excel Exporter](https://auto-edi-studio.pages.dev/eancom-orders-d96a-viewer/): Open European retail EANCOM D.96A and D.01B ORDERS files locally in your browser and export GTIN/GLN tables to Excel.
+- [EANCOM D.96A INVOIC to Excel & CSV Converter](https://auto-edi-studio.pages.dev/eancom-invoic-d96a-to-excel/): Audit EANCOM D.96A INVOIC supplier invoices locally, verify VAT and MOA totals, and export multi-sheet XLSX workbooks.
+- [Batch EDI & ZIP to Multi-Sheet Excel Merger](https://auto-edi-studio.pages.dev/batch-edi-zip-to-xlsx/): Merge up to 250 ANSI X12 or UN/EDIFACT files or .zip archives into one structured 5-sheet Excel workbook locally.
+- [EDIFACT UNA Segment & Decimal Comma Validator](https://auto-edi-studio.pages.dev/edifact-una-decimal-comma-checker/): Inspect UN/EDIFACT UNA service string delimiters, validate comma vs dot decimals, and export clean Excel numbers.

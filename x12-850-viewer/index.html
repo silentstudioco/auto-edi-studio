@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>X12 850 Purchase Order Viewer &amp; Excel Exporter (100% Local) | auto-edi-studio</title>
+  <meta name="description" content="Inspect ANSI X12 850 purchase orders locally in your browser and export PO1 line items to Excel or CSV. Zero server uploads.">
+  <link rel="canonical" href="https://auto-edi-studio.pages.dev/x12-850-viewer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="X12 850 Purchase Order Viewer &amp; Excel Exporter (100% Local) | auto-edi-studio">
+  <meta property="og:description" content="Inspect ANSI X12 850 purchase orders locally in your browser and export PO1 line items to Excel or CSV. Zero server uploads.">
+  <meta property="og:url" content="https://auto-edi-studio.pages.dev/x12-850-viewer/">
+  <meta property="og:image" content="https://auto-edi-studio.pages.dev/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="../assets/src/web/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"X12 850 Purchase Order Viewer & Excel Exporter (100% Local) | auto-edi-studio","url":"https://auto-edi-studio.pages.dev/x12-850-viewer/","description":"Inspect ANSI X12 850 purchase orders locally in your browser and export PO1 line items to Excel or CSV. Zero server uploads.","applicationCategory":"BusinessApplication","operatingSystem":"All (100% In-Browser Web Worker)","author":{"@type":"Organization","name":"Silent Software","url":"https://github.com/silentstudioco/auto-edi-studio","email":"silentstudiopress@gmail.com"},"offers":[{"@type":"Offer","name":"Free Single-File EDI Inspector","price":"0.00","priceCurrency":"EUR"},{"@type":"Offer","name":"Solo Batch PRO License (1 Seat)","price":"39","priceCurrency":"EUR","url":"https://payhip.com/b/CkReG"},{"@type":"Offer","name":"Team / Agency Pack License (Up to 5 Seats + VAT Invoice)","price":"99","priceCurrency":"EUR","url":"https://payhip.com/b/X0zBh"}]}</script>
+</head>
+<body data-default-sample="x12_850">
+  <div class="container">
+    <header class="topbar">
+      <div class="toolbar-group">
+        <a class="brand" href="../">auto-edi-studio</a>
+        <span class="privacy-pill">100% Local In-Browser - Zero Server Uploads</span>
+        <span id="pro-pill" class="pro-pill">PRO UNLOCKED</span>
+      </div>
+      <div class="topbar-controls">
+        <button id="btn-pro-toggle" type="button" class="btn-pro">Batch PRO License</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>X12 850 Purchase Order Viewer &amp; Excel Exporter</h1>
+      <p>Inspect ANSI X12 850 purchase orders locally in your browser and export PO1 line items to Excel or CSV. Zero server uploads. Supports MVP scope: X12 850/810/997 and EDIFACT ORDERS/INVOIC.</p>
+    </section>
+
+    <section id="pro-drawer" class="pro-drawer" aria-label="PRO license activation">
+      <strong>Unlock Batch PRO &amp; Partner Column Mapping Presets (One-Time Offline Key)</strong>
+      <p>Merge up to 250 EDI files or .zip archives into one 5-sheet Excel workbook and unlock Retail/ERP column presets. Verified 100% locally via WebCrypto ECDSA P-256 signature - no subscription, no cloud account.</p>
+      <div class="pricing-grid">
+        <div class="pricing-tier">
+          <div class="tier-title">Solo Batch PRO - EUR 39 one-time</div>
+          <div class="tier-desc">1 workstation seat. Up to 250 EDI files / .zip batch export + Amazon, EANCOM &amp; ERP column presets + v1.x updates.</div>
+          <a class="btn-link btn-primary" href="https://payhip.com/b/CkReG" target="_blank" rel="noopener noreferrer">Get Solo PRO Key (EUR 39)</a>
+        </div>
+        <div class="pricing-tier">
+          <div class="tier-title">Team / Agency Pack - EUR 99 one-time</div>
+          <div class="tier-desc">Up to 5 seats in one company + downloadable VAT/PDF invoice via Stripe + shared JSON partner column presets.</div>
+          <a class="btn-link btn-secondary-accent" href="https://payhip.com/b/X0zBh" target="_blank" rel="noopener noreferrer">Get Team 5-Seat Key (EUR 99)</a>
+        </div>
+      </div>
+      <form id="pro-form" class="pro-form">
+        <input id="pro-key-input" type="text" placeholder="Paste offline license key: SILENTP1...." autocomplete="off" aria-label="PRO license key">
+        <button type="submit">Verify License</button>
+      </form>
+      <div id="pro-status-text" class="disclaimer"></div>
+      <p class="disclaimer">Purchased on Payhip? <a href="https://auto-edi-license.4arturas.workers.dev/claim" target="_blank" rel="noopener noreferrer">Exchange your Payhip receipt key for an offline SILENTP1... license key</a>, then paste it above. Questions or invoice help: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a>.</p>
+    </section>
+
+    <main class="workspace-grid">
+      <div class="card">
+        <div id="dropzone" class="dropzone">
+          <p id="drop-prompt">Drop ANSI X12 / UN/EDIFACT files (.edi, .x12, .edifact, .txt) or PRO batch (.zip)</p>
+          <input id="file-input" type="file" multiple accept=".edi,.x12,.edifact,.txt,.xml,.d96a,.ifc,.zip">
+          <button id="btn-select-files" type="button" class="btn-primary">Select EDI file(s)</button>
+          <div class="sample-bar">
+            <span id="try-sample-label">Try a sample instantly:</span>
+            <button type="button" data-sample="x12_850">X12 850 PO</button>
+            <button type="button" data-sample="x12_810">X12 810 Invoice</button>
+            <button type="button" data-sample="x12_997">X12 997 Ack</button>
+            <button type="button" data-sample="edifact_orders">EDIFACT ORDERS</button>
+            <button type="button" data-sample="edifact_invoic">EDIFACT INVOIC</button>
+          </div>
+        </div>
+
+        <div class="preset-bar">
+          <div class="toolbar-group">
+            <label for="preset-select" class="preset-label">Partner Column Preset:</label>
+            <select id="preset-select" class="preset-select">
+              <option value="standard">Standard (All EDI Columns - Free)</option>
+              <option value="amazon_vendor_us">Amazon Vendor / US Retail X12 (PRO)</option>
+              <option value="eancom_eu_retail">EU Retail EANCOM - Lidl / Rewe / Maxima (PRO)</option>
+              <option value="erp_accounting_import">ERP Import - SAP / NetSuite / Odoo / Rivile (PRO)</option>
+              <option value="custom">Custom JSON Preset (PRO)</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button id="btn-customize-preset" type="button">Customize Columns (PRO)</button>
+            <button id="btn-import-preset" type="button">Import Preset JSON</button>
+            <input id="preset-file-input" class="hidden-input" type="file" accept=".json,application/json">
+            <button id="btn-export-preset" type="button">Export Preset JSON</button>
+          </div>
+        </div>
+
+        <section id="preset-editor" class="preset-editor" aria-label="Custom column preset editor">
+          <div class="preset-editor-header">
+            <strong>Custom Partner Column Mapping (Line Items Sheet &amp; CSV)</strong>
+            <span class="disclaimer">Rename or toggle exported columns for your ERP/retailer template. Source Segment # stays locked for audit traceability.</span>
+          </div>
+          <div class="preset-name-row">
+            <label for="custom-preset-name">Preset Name:</label>
+            <input id="custom-preset-name" type="text" maxlength="64" value="My Trading Partner Preset">
+          </div>
+          <div id="preset-columns-list" class="preset-columns-list"></div>
+          <div class="toolbar-group">
+            <button id="btn-save-preset" type="button" class="btn-primary">Save &amp; Apply Preset</button>
+            <button id="btn-reset-preset" type="button">Reset to Standard</button>
+          </div>
+        </section>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span class="disclaimer">Free: 1 file per run (inspect + XLSX/CSV/JSON export). PRO: up to 250 files / ZIP + Partner Column Presets.</span>
+          </div>
+          <div class="toolbar-group">
+            <button id="btn-download-xlsx" type="button" class="btn-primary" disabled>Download Excel (.xlsx)</button>
+            <button id="btn-download-csv" type="button" disabled>Download CSV (Line Items)</button>
+            <button id="btn-download-json" type="button" disabled>Download JSON</button>
+          </div>
+        </div>
+
+        <div id="status-banner" class="status-banner" role="status"></div>
+      </div>
+
+      <section id="results-section" class="results-section card">
+        <div id="summary-cards" class="summary-cards"></div>
+
+        <div id="upsell-banner" class="upsell-banner">
+          <div class="upsell-text">
+            <strong>Have a weekly folder or .zip of partner orders?</strong>
+            <span>Merge up to 250 X12/EDIFACT files into one Excel workbook and unlock Amazon/EANCOM/ERP Column Presets with Batch PRO (EUR 39 Solo / EUR 99 Team 5-Seat one-time).</span>
+          </div>
+          <button id="btn-upsell-unlock" type="button" class="btn-pro">Unlock Batch PRO</button>
+        </div>
+
+        <div id="issues-block" class="issues-block">
+          <h4>Validation issues</h4>
+          <ul id="issues-list"></ul>
+        </div>
+
+        <h3>Document Headers</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Source File</th>
+                <th>Standard</th>
+                <th>Type</th>
+                <th>Doc #</th>
+                <th>Date</th>
+                <th>Currency</th>
+                <th>Sender</th>
+                <th>Receiver</th>
+                <th>Lines</th>
+                <th>Computed Total</th>
+                <th>Declared Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="headers-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3>Line Items (Normalized + Source Segment #)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Doc #</th>
+                <th>Line</th>
+                <th>SKU / GTIN</th>
+                <th>Buyer ID</th>
+                <th>Vendor ID</th>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>UOM</th>
+                <th>Unit Price</th>
+                <th>Line Total</th>
+                <th>Src Seg #</th>
+              </tr>
+            </thead>
+            <tbody id="lines-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3>Raw &amp; Unmapped Segments (Zero Silent Drops)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Doc #</th>
+                <th>Segment #</th>
+                <th>Tag</th>
+                <th>Reason</th>
+                <th>Raw Segment</th>
+              </tr>
+            </thead>
+            <tbody id="unmapped-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="format-guide card">
+        <h2>ANSI X12 850 Purchase Order Segment Reference</h2>
+        <ul class="guide-list"><li>ISA / GS / ST*850: Interchange and functional group envelope with fixed-length delimiter detection.</li><li>BEG: Beginning segment for Purchase Order (purpose code, PO type, PO number, and order date).</li><li>N1 / N3 / N4: Buying party, ship-to location, and vendor identification codes.</li><li>PO1 / PID: Baseline item data (line number, ordered quantity, unit of measure, unit price, buyer/vendor SKUs, and item description).</li><li>CTT / AMT / SE: Transaction line-item count and hash/monetary control totals verified with exact BigInt arithmetic.</li></ul>
+      </section>
+    </main>
+
+    <footer class="seo-footer">
+      <h2>Supported EDI Format Inspectors &amp; Converters</h2>
+      <div class="seo-links"><a href="../">All-in-One EDI Inspector</a><a href="../x12-850-viewer/">X12 850 Purchase Order Viewer &amp; Excel Exporter</a><a href="../x12-810-viewer/">X12 810 Invoice Viewer &amp; XLSX Converter</a><a href="../x12-997-ack-viewer/">X12 997 Functional Acknowledgment Viewer</a><a href="../edifact-orders-to-excel/">EDIFACT ORDERS to Excel Converter</a><a href="../edifact-invoic-viewer/">EDIFACT INVOIC Viewer &amp; Excel Exporter</a><a href="../edi-to-excel-private/">Private EDI to Excel Converter (X12 &amp; EDIFACT)</a><a href="../x12-850-to-csv/">X12 850 Purchase Order to CSV Converter</a><a href="../x12-997-ak5-error-codes/">X12 997 AK5 &amp; AK9 Rejection Status Inspector</a><a href="../eancom-orders-d96a-viewer/">EANCOM D.96A ORDERS Viewer &amp; Excel Exporter</a><a href="../eancom-invoic-d96a-to-excel/">EANCOM D.96A INVOIC to Excel &amp; CSV Converter</a><a href="../batch-edi-zip-to-xlsx/">Batch EDI &amp; ZIP to Multi-Sheet Excel Merger</a><a href="../edifact-una-decimal-comma-checker/">EDIFACT UNA Segment &amp; Decimal Comma Validator</a><a href="../privacy/">Privacy Policy</a><a href="https://github.com/silentstudioco/auto-edi-studio" target="_blank" rel="noopener noreferrer">Open EDI Samples &amp; Docs (GitHub)</a></div>
+      <div class="sample-links-row">
+        <span>Download synthetic sample EDI files:</span>
+        <a href="../samples/sample-x12-850.edi" download>sample-x12-850.edi</a><a href="../samples/sample-x12-810.edi" download>sample-x12-810.edi</a><a href="../samples/sample-x12-997.edi" download>sample-x12-997.edi</a><a href="../samples/sample-edifact-orders.edi" download>sample-edifact-orders.edi</a><a href="../samples/sample-edifact-invoic.edi" download>sample-edifact-invoic.edi</a>
+      </div>
+      <p class="legal-note">Technical EDI parsing and table export tool only. Not legal, tax, accounting, or ERP integration advice. All processing runs locally in your browser; zero EDI files are uploaded to any server. Supported MVP scope: ANSI X12 850/810/997 and UN/EDIFACT ORDERS/INVOIC. Published by Silent Software | <a href="../privacy/">Privacy Policy</a> | Support: <a href="mailto:silentstudiopress@gmail.com">silentstudiopress@gmail.com</a>.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="../assets/src/web/app.mjs"></script>
+</body>
+</html>
